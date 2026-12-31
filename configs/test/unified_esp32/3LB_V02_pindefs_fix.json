@@ -1,0 +1,191 @@
+{
+  "$schema": "./board-config-schema-1.json",
+  "config_version": 1,
+  "board": {
+    "name": "3LBv02",
+    "pin_layout": "Default",
+    "mcu": "esp32",
+    "flash_mb": 8,
+    "notes": "What if we Battery-Emulator had a kitchen sink? If you can imagine it, 3LB supports it"
+  },
+  "ports": [
+    {
+      "type": "statusled",
+      "name": "Status LED",
+      "enabled": true,
+      "led_count": 1,
+      "max_brightness": 40,
+      "gpio": {
+        "pin": 4
+      }
+    },
+    {
+      "type": "spi",
+      "id": "spi_can",
+      "name": "SPI (CAN FD)",
+      "enabled": true,
+      "gpio": {
+        "sck": 18,
+        "mosi": 23,
+        "miso": 19
+      }
+    },
+    {
+      "type": "mcp2518fd",
+      "name": "CAN FD CAN 1",
+      "enabled": true,
+      "notes": "Galvanically isolated, with kicad approved spacing",
+      "interface": 1,
+      "bus": "spi_can",
+      "freq_hz": 40000000,
+      "clkodiv": 0,
+      "gpio": {
+        "cs": 5,
+        "int": 34
+      }
+    },
+    {
+      "type": "mcp2518fd",
+      "name": "CAN FD CAN 2",
+      "enabled": true,
+      "notes": "Galvanically isolated, with kicad approved spacing",
+      "interface": 2,
+      "bus": "spi_can",
+      "freq_hz": 40000000,
+      "gpio": {
+        "cs": 2,
+        "int": 35
+      }
+    },
+    {
+      "type": "nativecan",
+      "name": "Native CAN (not FD) CAN0",
+      "enabled": true,
+      "notes": "Galvanically isolated, with kicad approved spacing",
+      "gpio": {
+        "tx": 27,
+        "rx": 16
+      }
+    },
+    {
+      "type": "rs485",
+      "name": "RS485",
+      "enabled": true,
+      "notes": "Not Isolated, connected to system ground",
+      "gpio": {
+        "tx": 33,
+        "rx": 32
+      }
+    },
+    {
+      "type": "i2c",
+      "id": "i2c_1",
+      "name": "I2C",
+      "enabled": true,
+      "gpio": {
+        "sda": 21,
+        "scl": 22
+      }
+    },
+    {
+      "type": "mcp23017",
+      "id": "expander_1",
+      "name": "MCP23017 I/O expander",
+      "enabled": true,
+      "bus": "i2c_1",
+      "address": "0x20",
+      "gpio": {
+        "interrupt_pin": 39,
+        "reset_pin": 17
+      }
+    },
+    {
+      "type": "contactor_control",
+      "name": "Primary battery contactors",
+      "enabled": true,
+      "mcp23017_io": {
+        "mcp23017_id": "expander_1",
+        "positive": "B3",
+        "negative": "B2",
+        "precharge": "B4"
+      }
+    },
+    {
+      "type": "contactor_second_battery",
+      "name": "Second battery contactor",
+      "enabled": true,
+      "mcp23017_io": {
+        "mcp23017_id": "expander_1",
+        "pin": "B1"
+      }
+    },
+    {
+      "type": "contactor_third_battery",
+      "name": "Third battery contactor",
+      "enabled": true,
+      "mcp23017_io": {
+        "mcp23017_id": "expander_1",
+        "pin": "B0"
+      }
+    },
+    {
+      "type": "bms_power",
+      "name": "BMS power",
+      "enabled": true,
+      "reset_hold": true,
+      "notes": "BMS Power relay for all BMS present",
+      "mcp23017_io": {
+        "mcp23017_id": "expander_1",
+        "pin": "B5"
+      }
+    },
+    {
+      "type": "e_stop",
+      "name": "Equipment stop",
+      "enabled": false,
+      "pull": "up",
+      "active_low": false,
+      "mcp23017_io": {
+        "mcp23017_id": "expander_1",
+        "pin": "A0"
+      }
+    },
+    {
+      "type": "precharge_control",
+      "name": "HIA4V1 precharge control",
+      "enabled": false,
+      "notes": "Reuses the serial pins, so don't have the HIA4V1 connected when doing a USB flash or FTDI/Serial",
+      "gpio": {
+        "hia4v1": 1,
+        "inverter_disconnect": 3
+      }
+    },
+    {
+      "type": "sma_enable",
+      "name": "SMA inverter contactor enable",
+      "enabled": true,
+      "notes": "Galvanically isolated, used by SMA's 11V enable output, with a resistor divider",
+      "gpio": {
+        "pin": 36
+      }
+    },
+    {
+      "type": "wiz550io",
+      "name": "WIZ550io Ethernet Module Breakout",
+      "enabled": false,
+      "notes": "Not Isolated, connected to system ground",
+      "gpio": {
+        "MOSI": 13,
+        "MISO": 12,
+        "SCK": 14,
+        "CS": 15,
+        "RDY": 25,
+        "nRESET": 26
+      },
+      "mcp23017_io": {
+        "mcp23017_id": "expander_1",
+        "INT": "B6"
+      }
+    }
+  ]
+}

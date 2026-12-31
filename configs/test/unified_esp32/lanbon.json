@@ -1,0 +1,104 @@
+{
+  "$schema": "./board-config-schema-1.json",
+  "config_version": 1,
+  "board": {
+    "name": "Lanbon",
+    "pin_layout": "Default",
+    "mcu": "esp32",
+    "flash_mb": 8,
+    "revision": "v0.1",
+    "notes": "The pins of the firmware's 3LB HAL, which are those of board v0.1 with its ESP32-WROOM-32E-N16. Board v0.2 has CAN, CAN FD, RS485 and the relays on other pins, so this file does not fit it."
+  },
+  "ports": [
+    {
+      "type": "statusled",
+      "name": "Status LED",
+      "enabled": false,
+      "led_count": 1,
+      "max_brightness": 40,
+      "gpio": {
+        "pin": 4
+      }
+    },
+    {
+      "type": "longpress_reset",
+      "name": "Start AP/Wipe Net/Reset button",
+      "enabled": true,
+      "notes": "The boot button, SW2.",
+      "gpio": {
+        "pin": 0
+      }
+    },
+    {
+      "type": "nativecan",
+      "name": "CAN (native)",
+      "enabled": true,
+      "notes": "The CAN0 terminal.",
+      "gpio": {
+        "tx": 27,
+        "rx": 26
+      }
+    },
+    {
+      "type": "spi",
+      "id": "spi_canfd",
+      "name": "SPI (CAN FD)",
+      "enabled": false,
+      "gpio": {
+        "sck": 19,
+        "mosi": 23,
+        "miso": 25
+      }
+    },
+    {
+      "type": "mcp2518fd",
+      "name": "CAN FD (MCP2517FD)",
+      "enabled": false,
+      "notes": "The CAN1 terminal.",
+      "interface": 1,
+      "bus": "spi_canfd",
+      "gpio": {
+        "cs": 22,
+        "int": 21
+      }
+    },
+    {
+      "type": "rs485",
+      "name": "RS485",
+      "enabled": false,
+      "gpio": {
+        "tx": 1,
+        "rx": 3
+      }
+    },
+    {
+      "type": "contactor_control",
+      "name": "Primary battery contactors",
+      "enabled": true,
+      "gpio": {
+        "positive": 32,
+        "negative": 33,
+        "precharge": 5
+      }
+    },
+    {
+      "type": "contactor_second_battery",
+      "name": "Second battery contactors",
+      "enabled": false,
+      "gpio": {
+        "pin": 13
+      }
+    },
+    {
+      "type": "bms_power",
+      "name": "BMS power",
+      "enabled": false,
+      "active_low": false,
+      "always_on": false,
+      "reset_hold": false,
+      "gpio": {
+        "pin": 2
+      }
+    }
+  ]
+}
