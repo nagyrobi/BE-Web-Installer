@@ -1,6 +1,7 @@
 {
  "test": [
   "BE_pr3455-d21a733_UnifiedESP32_8M.factory.bin",
+  "BE_pr3461-7f676d7_UnifiedESP32_8M.factory.bin",
   "BE_pr3455-d21a733_UnifiedESP32-S3_16M.factory.bin"
  ],
  "v14.0.0": [
